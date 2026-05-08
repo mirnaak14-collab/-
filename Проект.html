@@ -602,4 +602,19 @@
         let gcdVal = parseInt(document.getElementById('gcdAns').value);
         let eqVal = parseInt(document.getElementById('eqAns').value);
         let primeVal = parseInt(document.getElementById('primeAns').value);
-        let errors =
+        let errors = [];
+        if (gcdVal !== CORRECT_GCD) errors.push("НОД (задача 1)");
+        if (eqVal !== CORRECT_EQ) errors.push("уравнение (задача 2)");
+        if (primeVal !== CORRECT_PRIME) errors.push("простое число (задача 3)");
+        
+        if (errors.length === 0) {
+            document.getElementById('questResult').innerHTML = `<strong>🔓 Секретное послание:</strong><br>${SECRET_MESSAGE}`;
+            questUnlocked = true;
+        } else {
+            document.getElementById('questResult').innerHTML = `❌ Неправильно: ${errors.join(", ")}. Попробуй ещё раз!`;
+        }
+    }
+    document.getElementById('solveQuestBtn').addEventListener('click', solveQuest);
+</script>
+</body>
+</html>
